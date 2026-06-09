@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family: Arial, sans-serif;
+overflow:hidden;
+}
+
+section{
+display:none;
+height:100vh;
+width:100%;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+animation: fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+h1{
+color:#8B0000;
+font-size:40px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#8B0000;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* M STYLE */
+.m-container{
+position:relative;
+width:300px;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.bigM{
+font-size:120px;
+color:#8B0000;
+font-family: cursive;
+}
+
+/* traits around M */
+.trait{
+position:absolute;
+font-size:18px;
+}
+
+.t1{top:10px; left:50%; transform:translateX(-50%);}
+.t2{bottom:10px; left:50%; transform:translateX(-50%);}
+.t3{left:10px; top:50%; transform:translateY(-50%);}
+.t4{right:10px; top:50%; transform:translateY(-50%);}
+.t5{top:40px; right:30px;}
+.t6{bottom:40px; left:30px;}
+
+.card{
+background:#111;
+padding:20px;
+border-radius:15px;
+max-width:600px;
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6c7b1a3.mp3?filename=romantic-piano-ambient-110397.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="active" id="p1">
+<h1>Happy Birthday My Love</h1>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2">
+
+<div class="m-container">
+
+<div class="bigM">M</div>
+
+<div class="trait t1">Mili</div>
+<div class="trait t2">Beautiful</div>
+<div class="trait t3">Kind</div>
+<div class="trait t4">Cute</div>
+<div class="trait t5">Lovely</div>
+<div class="trait t6">Sweet</div>
+
+</div>
+
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="p3">
+<div class="card">
+حلوتي قمر لطيفة كيوت بكمي
+</div>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 4 -->
+<section id="p4">
+<div class="card">
+اتمنى عيد ميلادك يمر زي ما تبي وكل ايامك حلوة وعقبال المية سنه واكون فيها 🌚
+
+قريب نكمل سنه مع بعض وأول عيد ميلاد حقك أكون موجود.
+عيد ميلاد سعيد ويارب السنة الجاية تكون أفضل وتحققين كل اللي تبينه 💫
+
+أحبك وأتمنى أكون معك دايمًا، مو بس الأيام الحلوة حتى الصعبة 🤍
+</div>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 5 -->
+<section id="p5">
+<div class="card">
+Happy Birthday My Love
+</div>
+</section>
+
+<script>
+let current = 1;
+
+function next(){
+document.getElementById("p"+current).classList.remove("active");
+current++;
+document.getElementById("p"+current).classList.add("active");
+}
+</script>
+
+</body>
+</html>
